@@ -1,0 +1,288 @@
+:root {
+  --primary: #cdbdff;
+  --primary-glow: #5c1fde;
+  --secondary: #8dcdff;
+  --tertiary: #e9c400;
+  --dark-bg: #0b0b10;
+}
+* { box-sizing: border-box; }
+
+body, html {
+  margin: 0; padding: 0;
+  width: 100%;
+  background-color: var(--dark-bg);
+  background: radial-gradient(circle at center, #1b1633 0%, var(--dark-bg) 70%);
+  background-attachment: fixed;
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Base Canvas for Stars */
+#universe {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 
+ * El Contenedor de las Órbitas ahora está 100% fijo.
+ * Esto significa que baja contigo ("no se queda arriba") a lo largo de toda la página. 
+ */
+#orbits-wrapper {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100vh;
+  z-index: 5;
+  pointer-events: none;
+}
+#orbits-container {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px; height: 1000px; 
+  pointer-events: none;
+}
+
+/* The Sun Core */
+.sun-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, #fff, var(--tertiary));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #000; font-family: 'Noto Serif', serif; font-weight: bold; font-size: 1.1rem;
+  box-shadow: 0 0 60px var(--tertiary), inset 0 0 20px #fff;
+  pointer-events: auto;
+  transition: all 0.5s ease;
+  z-index: 100;
+}
+
+/* Draw dashed ring circles */
+.orbit-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(205, 189, 255, 0.2);
+  z-index: 10;
+}
+
+/* Base layout for spinning objects */
+.orbit-item {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  display: flex; justify-content: center; align-items: center;
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.orbit-word {
+  font-family: 'Noto Serif', serif;
+  color: var(--primary);
+  font-size: 1.1rem;
+  padding: 8px 16px;
+  background: rgba(20, 20, 30, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  border: 1px solid rgba(205,189,255,0.3);
+  box-shadow: 0 0 15px rgba(92, 31, 222, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+.orbit-word:hover {
+  transform: scale(1.15);
+  color: var(--tertiary); border-color: var(--secondary);
+  box-shadow: 0 0 25px var(--secondary);
+}
+
+/* SVG Sunflower dynamically created container */
+.sunflower-container {
+  width: 55px; height: 55px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  filter: drop-shadow(0 0 10px rgba(233,196,0,0.5));
+}
+.sunflower-container:hover {
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 20px var(--tertiary));
+}
+
+/* UI Layer covering above fixed content naturally through scroll */
+.ui-layer {
+  position: relative;
+  z-index: 50; 
+  width: 100%;
+}
+
+.hero-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 5vh;
+  pointer-events: none;
+}
+
+/* Typography & Header */
+.main-header {
+  pointer-events: auto;
+  text-align: center;
+  max-width: 900px;
+  padding: 30px 40px;
+  background: rgba(11, 11, 16, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  border: 1px solid rgba(205, 189, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  margin-top: 2vh;
+}
+h1 {
+  font-family: 'Noto Serif', serif; font-size: 3rem;
+  margin: 0; color: var(--primary);
+  text-shadow: 0 0 20px var(--primary-glow);
+}
+p {
+  color: var(--secondary); margin-top: 15px;
+  font-weight: 300; font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* Scroll indicator jumping */
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: auto;
+  color: var(--secondary);
+}
+.scroll-indicator p {
+  font-size: 0.95rem; margin: 0 0 5px 0; color: rgba(141, 205, 255, 0.7);
+}
+.arrow {
+  font-size: 1.5rem;
+  animation: bounce 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-7px); }
+}
+
+/* FIXED CONTROLS */
+.fixed-controls {
+  position: fixed;
+  top: 30px; right: 40px;
+  display: flex;
+  gap: 15px;
+  z-index: 1000; 
+  pointer-events: auto;
+}
+button {
+  padding: 12px 24px; font-family: 'Manrope', sans-serif;
+  font-weight: 600; font-size: 0.95rem; border-radius: 30px;
+  border: none; cursor: pointer; transition: all 0.3s; outline: none;
+}
+#btn-explore {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
+  color: white; box-shadow: 0 5px 20px rgba(92, 31, 222, 0.4);
+}
+#btn-explore:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 30px rgba(205, 189, 255, 0.6); }
+
+#btn-shine {
+  background: transparent; color: var(--tertiary);
+  border: 1px solid var(--tertiary); box-shadow: 0 0 15px rgba(233,196,0,0.2);
+  backdrop-filter: blur(10px); background: rgba(11,11,16,0.6);
+}
+#btn-shine:hover {
+  background: var(--tertiary); color: #000; box-shadow: 0 0 25px var(--tertiary); transform: translateY(-3px) scale(1.03);
+}
+
+/* Scroll Narrative */
+.scroll-narrative {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.panel-wrapper {
+  min-height: 80vh; /* creates space between panels */
+  display: flex;
+  align-items: center;
+  padding: 0 12vw;
+  pointer-events: none;
+  width: 100%;
+}
+.panel-wrapper.left { justify-content: flex-start; }
+.panel-wrapper.right { justify-content: flex-end; }
+.panel-wrapper.center { justify-content: center; }
+
+.panel {
+  width: 100%; max-width: 480px;
+  padding: 40px 35px;
+  background: rgba(20, 20, 30, 0.85); 
+  backdrop-filter: blur(35px); border-radius: 30px;
+  border: 1px solid rgba(205, 189, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8); 
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); /* for hover only */
+  text-align: center;
+  pointer-events: auto;
+}
+.panel:hover {
+  background: rgba(30, 30, 45, 0.95);
+  border-color: rgba(205,189,255,0.4);
+  box-shadow: 0 20px 50px rgba(92, 31, 222, 0.3);
+}
+.panel h3 { color: var(--secondary); margin-top: 0; font-family: 'Noto Serif', serif; font-size: 1.8rem; }
+.panel p { color: #e4e1ea; line-height: 1.7; margin-bottom: 0; font-size: 1.1rem; }
+
+/* Cinematic Fade REVEALS */
+.reveal {
+  opacity: 0;
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+/* Individual start transforms depending on origin */
+.left-reveal { transform: translate(-80px, 40px); }
+.right-reveal { transform: translate(80px, 40px); }
+.bottom-reveal { transform: translate(0, 80px); }
+
+/* The class toggled by JS when visible */
+.reveal.active {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Modos Cinematográficos */
+body.hyperdrive .orbit-item {
+  filter: blur(2px) drop-shadow(0 0 10px #fff);
+}
+body.supernova .sun-center {
+  transform: translate(-50%, -50%) scale(1.4);
+  box-shadow: 0 0 200px var(--primary), inset 0 0 50px #fff;
+  background: #fff;
+}
+body.supernova .orbit-word {
+  color: #000; background: var(--tertiary); box-shadow: 0 0 30px var(--tertiary);
+}
+body.supernova .main-header {
+  box-shadow: 0 10px 60px rgba(233, 196, 0, 0.3);
+  border-color: rgba(233, 196, 0, 0.5);
+}
+body.supernova .panel {
+  box-shadow: 0 20px 60px rgba(233, 196, 0, 0.15);
+  border-color: rgba(233, 196, 0, 0.4);
+}

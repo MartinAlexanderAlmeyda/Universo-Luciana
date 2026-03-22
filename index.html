@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Luciana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="universe"></canvas>
+
+    <div id="orbits-wrapper">
+        <div id="orbits-container">
+            <div class="sun-center">Nosotros</div>
+        </div>
+    </div>
+
+    <!-- Controles Fijos -->
+    <div class="controls fixed-controls">
+        <button id="btn-explore">Explorar a la luz</button>
+        <button id="btn-shine">Brillar Intensamente</button>
+    </div>
+    
+    <div class="ui-layer">
+        
+        <section class="hero-section">
+            <header class="main-header">
+                <h1>Mi Universo es Luciana 💖</h1>
+                <p>Aunque el mundo hoy regala flores amarillas, yo quise construirte un universo donde ellas nunca dejen de brillar por ti</p>
+            </header>
+
+            <div class="scroll-indicator">
+                <p>Desciende por el cosmos</p>
+                <div class="arrow">↓</div>
+            </div>
+        </section>
+
+        <section class="scroll-narrative">
+            <div class="panel-wrapper left">
+                <div class="panel reveal left-reveal">
+                    <h3>Gravedad del Amor ❤️</h3>
+                    <p>Cada pensamiento en este firmamento gira en torno a ti. Eres el centro de mi sistema y la razón por la que mi mundo siempre está iluminado.</p>
+                </div>
+            </div>
+
+            <div class="panel-wrapper right">
+                <div class="panel reveal right-reveal">
+                    <h3>Flores Eternas 🌻</h3>
+                    <p>Estos girasoles fueron creados para no marchitarse nunca. Al igual que ellos buscan siempre la luz del sol, yo siempre busco tu sonrisa.</p>
+                </div>
+            </div>
+
+            <div class="panel-wrapper center">
+                <div class="panel reveal bottom-reveal">
+                    <h3>Un Espacio Infinito ✨</h3>
+                    <p>Sabes aveces unas simples palabras no bastan para expresar lo que siento por ti, pero espero que este pequeño universo sea un reflejo de lo mucho que te amo y lo feliz que me haces. Perdón por muchas veces ser un tonto, eres mi luz te adoro.</p>
+                </div>
+            </div>
+            
+            <!-- Espacio extra al final para que el último panel también pueda desvanecerse -->
+            <div style="height: 30vh; pointer-events: none;"></div>
+        </section>
+
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
